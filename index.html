@@ -25,43 +25,113 @@
 html{scroll-behavior:smooth}
 body{margin:0;-webkit-text-size-adjust:100%}
 [hidden]{display:none!important}
-a,button{transition:opacity .15s}
-a:hover{opacity:.85}
 :focus-visible{outline:3px solid #FF4B50;outline-offset:3px;border-radius:6px}
-.tab{min-height:46px;padding:0 20px;border:1px solid #1C1C1F;border-radius:10px;background:#fff;color:#1C1C1F;font:700 16px 'DM Sans',Arial,sans-serif;cursor:pointer}
-.tab[aria-selected=true]{background:#1C1C1F;color:#fff}
+.tab{min-height:46px;padding:0 20px;border:1px solid #1C1C1F;border-radius:10px;background:#fff;color:#1C1C1F;font:700 16px 'DM Sans',Arial,sans-serif;cursor:pointer;position:relative;overflow:hidden;isolation:isolate;transition:color .25s,transform .15s}
+.tab::before,.lleno::before{content:"";position:absolute;inset:-1px;z-index:-1;background:linear-gradient(100deg,#E51D25,#B51219 38%,#1C1C1F 78%);transform:translateX(-102%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.tab::before{background:#1C1C1F}
+.tab[aria-selected=true]{color:#fff}
+.tab[aria-selected=true]::before{transform:none}
+.tab:active,.btn:active{transform:scale(.96)!important}
+.logo{display:block;width:176px;height:auto;overflow:visible;transform-origin:0 0;position:relative;z-index:2}
+.trazo{fill:none;stroke:#fff;stroke-width:78;stroke-dasharray:100}
+.mod{position:relative;padding-top:19px}
+.mod::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:#E51D25;transform-origin:0 0}
+.nav a{background:linear-gradient(#fff,#fff) 0 calc(100% - 8px)/0 2px no-repeat;transition:background-size .3s cubic-bezier(.2,.8,.2,1)}
+.btn{display:inline-block;padding:15px 26px;border-radius:10px;font-weight:700;text-decoration:none;position:relative;overflow:hidden;isolation:isolate;transition:color .25s,background-color .25s,transform .2s,box-shadow .2s}
+.lleno{background:#fff;color:#B51219}
+.grande{padding:17px 30px;font-size:18px}
+.linea{color:#fff;padding:14px 25px;border:1px solid #fff}
+.lleno::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:46%;background:linear-gradient(90deg,transparent,rgba(255,75,80,.5),transparent);transform:translateX(-160%) skewX(-18deg);pointer-events:none}
+@media(hover:hover){
+.nav a:hover{background-size:100% 2px}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(60,0,4,.38)}
+.lleno:hover{color:#fff}
+.lleno:hover::before{transform:none}
+.linea:hover{background:#fff;color:#B51219}
+.tab:not([aria-selected=true]):hover{transform:translateY(-2px)}
+}
 .inf{position:absolute;left:-210px;top:330px;width:980px;height:auto;opacity:.09}
 .inf path{fill:none;stroke:#fff;stroke-width:70;stroke-dasharray:100;animation:dibujar 2.4s cubic-bezier(.6,0,.2,1)}
 @keyframes dibujar{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.inf path{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.inf path{animation:none}.btn,.tab,.tab::before,.lleno::before,.nav a{transition:none}}
+@media(prefers-reduced-motion:no-preference){
+.hero{--t:.1s}
+.trazo{animation:dibujar .95s cubic-bezier(.6,0,.25,1) both}
+.letra{animation:letra .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.5s + var(--i)*.08s)}
+.e{animation:entrar .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--t) + var(--d,0s))}
+.sube{animation:subir .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--t) + var(--d))}
+.inf path{animation-delay:var(--t);animation-fill-mode:both}
+.brilla::after{animation:brillo 4.5s calc(var(--t) + 1.2s) 4}
+#demo.ver .lleno::after{animation:brillo 4.5s .3s 4}
+/* bienvenida: solo la primera vez que se entra */
+.intro .hero{--t:1.55s}
+.intro main>div{animation:fondo .5s 1.7s both}
+.intro .hero~div{animation:aparecer .5s 1.7s both}
+.intro .logo{animation:volar 2s both}
+[role=tabpanel] h3,[role=tabpanel] p{animation:entrar .45s cubic-bezier(.2,.8,.2,1) both}
+[role=tabpanel] p{animation-delay:.06s}
+[role=tabpanel] img{animation:correr .6s cubic-bezier(.2,.8,.2,1) both}
+.espera .pasos>div{clip-path:inset(0 100% 0 0)}
+.espera .pasos.ver>div{clip-path:inset(0);transition:clip-path .4s calc(var(--i)*.22s) cubic-bezier(.5,0,.3,1)}
+.espera .mod::before{transform:scaleX(0)}
+.espera .mods.ver .mod::before{transform:none;transition:transform .7s calc(var(--i)*.1s) cubic-bezier(.2,.8,.2,1)}
+.espera .celus>div{transform:translateY(38%)}
+.espera .celus.ver>div{transform:none;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.espera .celus.ver>div+div{transition-delay:.14s}
+.quieto .logo,.quieto .logo *,.quieto .e,.quieto .sube{animation:none}
+}
+@keyframes volar{0%,60%{transform:translate(var(--x),var(--y)) scale(var(--s));animation-timing-function:cubic-bezier(.7,0,.15,1)}100%{transform:translate(0,0) scale(1)}}
+@keyframes fondo{from{background-color:#D3161E}}
+@keyframes aparecer{from{opacity:0}}
+@keyframes letra{from{opacity:0;transform:translateX(-46px)}}
+@keyframes entrar{from{opacity:0;transform:translateY(18px)}}
+@keyframes subir{from{opacity:0;transform:translateY(110px)}}
+@keyframes correr{from{opacity:0;clip-path:inset(0 0 0 100% round 12px)}to{clip-path:inset(0 round 12px)}}
+@keyframes brillo{0%{transform:translateX(-160%) skewX(-18deg)}22%,100%{transform:translateX(330%) skewX(-18deg)}}
 </style>
+<script>
+(function (h) {
+  var vista = false;
+  try { vista = sessionStorage.getItem('otto-bienvenida'); sessionStorage.setItem('otto-bienvenida', '1'); } catch (e) {}
+  if ('IntersectionObserver' in window) h.classList.add('espera');
+  if (!vista && !location.hash) h.classList.add('intro');
+})(document.documentElement);
+</script>
 </head>
 <body>
 <main>
 <div style="width: 100%; background: #FFFFFF; color: #1C1C1F; font-family: 'DM Sans', Arial, sans-serif; font-size: 17px; line-height: 1.55; overflow: hidden">
 
-<div style="position: relative; background: linear-gradient(200deg, #B51219 0%, #E51D25 55%, #D3161E 100%); color: #FFFFFF; overflow: hidden">
+<div class="hero" style="position: relative; background: linear-gradient(200deg, #B51219 0%, #E51D25 55%, #D3161E 100%); color: #FFFFFF; overflow: hidden">
 <svg class="inf" viewBox="-287 -135 574 270" aria-hidden="true"><path pathLength="100" d="M-252 0A100 100 0 0 0 -86.21 75.31L86.21 -75.31A100 100 0 1 1 86.21 75.31L-86.21 -75.31A100 100 0 0 0 -252 0"/></svg>
 <div style="position: relative; max-width: 1140px; margin: 0 auto; padding: 24px 24px 0">
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px">
-<img src="img/otto-blanco.svg" width="1318" height="270" alt="Otto" style="width: 176px; height: auto">
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 26px; font-weight: 500; font-size: 16px">
+<svg class="logo" viewBox="0 0 1318.42 270" role="img" aria-label="Otto"><defs><linearGradient id="zb70" gradientUnits="userSpaceOnUse" x1="-287.0" y1="70" x2="287.0" y2="-70"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.4" stop-color="#FFFFFF"/><stop offset="0.62" stop-color="#D6D8DB"/><stop offset="1" stop-color="#B4B6BB"/></linearGradient><linearGradient id="sb700" gradientUnits="userSpaceOnUse" x1="23.03" y1="26.36" x2="61.25" y2="70.11"><stop offset="0" stop-color="#4A4C52" stop-opacity="0.42"/><stop offset="1" stop-color="#4A4C52" stop-opacity="0"/></linearGradient><linearGradient id="sb701" gradientUnits="userSpaceOnUse" x1="-23.03" y1="-26.36" x2="-61.25" y2="-70.11"><stop offset="0" stop-color="#4A4C52" stop-opacity="0.42"/><stop offset="1" stop-color="#4A4C52" stop-opacity="0"/></linearGradient></defs><mask id="mt" maskUnits="userSpaceOnUse" x="0" y="0" width="574" height="270"><path class="trazo" pathLength="100" transform="translate(287 135)" d="M-252 0A100 100 0 0 0 -86.21 75.31L86.21 -75.31A100 100 0 1 1 86.21 75.31L-86.21 -75.31A100 100 0 0 0 -252 0"/></mask><g mask="url(#mt)" class="simb"><g transform="translate(287 135)"><path fill="url(#zb70)" d="M63.18 -101.67A135 135 0 1 1 63.18 101.67L-109.24 -48.95A65 65 0 1 0 -109.24 48.95L-63.18 101.67A135 135 0 1 1 -63.18 -101.67L109.24 48.95A65 65 0 1 0 109.24 -48.95Z"/><path fill="url(#sb700)" d="M0 46.47L44.16 85.05L97.36 38.57L53.2 0Z"/><path fill="url(#sb701)" d="M-53.2 0L-97.36 -38.57L-44.16 -85.05L0 -46.47Z"/><path fill="url(#zb70)" d="M-64.91 103.18L110.96 -50.46L64.91 -103.18L-110.96 50.46Z"/></g></g><defs><linearGradient id="tb" gradientUnits="userSpaceOnUse" x1="0" y1="159.0" x2="686.42" y2="19.0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.4" stop-color="#FFFFFF"/><stop offset="0.62" stop-color="#D6D8DB"/><stop offset="1" stop-color="#B4B6BB"/></linearGradient></defs><g transform="translate(632 46) scale(1)"><path class="letra" style="--i:0" fill="url(#tb)" d="M0 89a97.9 89 0 1 1 195.8 0a97.9 89 0 1 1 -195.8 0ZM46 89a51.9 43 0 1 0 103.8 0a51.9 43 0 1 0 -103.8 0Z"/><path class="letra" style="--i:1" fill="url(#tb)" d="M248.24 -60.52H294.24V96.26A35.74 35.74 0 0 0 329.98 132H349.3V178H329.98A81.74 81.74 0 0 1 248.24 96.26ZM215.12 0H332.54V46H215.12Z"/><path class="letra" style="--i:2" fill="url(#tb)" d="M370.24 -60.52H416.24V96.26A35.74 35.74 0 0 0 451.98 132H471.3V178H451.98A81.74 81.74 0 0 1 370.24 96.26ZM331.94 0H471.3V46H331.94Z"/><path class="letra" style="--i:3" fill="url(#tb)" d="M490.62 89a97.9 89 0 1 1 195.8 0a97.9 89 0 1 1 -195.8 0ZM536.62 89a51.9 43 0 1 0 103.8 0a51.9 43 0 1 0 -103.8 0Z"/></g></svg><script>
+(function () {
+  var h = document.documentElement, l = document.querySelector('.logo'), b = l.getBoundingClientRect();
+  var w = Math.min(600, h.clientWidth * .74), alto = Math.min(innerHeight, screen.height || innerHeight);
+  l.style.setProperty('--s', w / b.width);
+  l.style.setProperty('--x', (h.clientWidth - w) / 2 - b.left + 'px');
+  l.style.setProperty('--y', (alto - b.height * w / b.width) / 2 - b.top - scrollY + 'px');
+})();
+</script>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 26px; font-weight: 500; font-size: 16px" class="nav e" >
 <a href="#que-resuelve" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Qué resuelve</a>
 <a href="#modulos" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Módulos</a>
 <a href="#demo" style="color: #FFFFFF; text-decoration: none; padding: 10px 0">Contacto</a>
 </div>
 </div>
 <div style="padding: 68px 0 0; max-width: 780px">
-<h1 style="margin: 0 0 20px; font-family: Manrope, Arial, sans-serif; font-weight: 800; font-size: clamp(42px, 10vw, 64px); line-height: 1.03; text-wrap: balance; overflow-wrap: break-word">Todo tu negocio, en una sola app</h1>
-<p style="margin: 0 0 28px; font-size: 20px; line-height: 1.5; max-width: 32em">Clientes, presupuestos, depósito, entregas y cobros. Cada dato se carga una vez y lo ve quien lo necesita, en la compu o en el celular.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px">
-<a href="https://wa.me/541125644928?text=Hola%2C%20quiero%20ver%20una%20demo%20de%20Otto" target="_blank" rel="noopener" style="display: inline-block; padding: 15px 26px; border-radius: 10px; background: #FFFFFF; color: #B51219; font-weight: 700; text-decoration: none">Pedí una demo</a>
-<a href="#que-resuelve" style="display: inline-block; padding: 14px 25px; border-radius: 10px; border: 1px solid #FFFFFF; color: #FFFFFF; font-weight: 700; text-decoration: none">Ver cómo funciona</a>
+<h1 class="e" style="--d:.06s; margin: 0 0 20px; font-family: Manrope, Arial, sans-serif; font-weight: 800; font-size: clamp(42px, 10vw, 64px); line-height: 1.03; text-wrap: balance; overflow-wrap: break-word">Todo tu negocio, en una sola app</h1>
+<p class="e" style="--d:.14s; margin: 0 0 28px; font-size: 20px; line-height: 1.5; max-width: 32em">Clientes, presupuestos, depósito, entregas y cobros. Cada dato se carga una vez y lo ve quien lo necesita, en la compu o en el celular.</p>
+<div class="e" style="--d:.22s; display: flex; flex-wrap: wrap; gap: 12px">
+<a href="https://wa.me/541125644928?text=Hola%2C%20quiero%20ver%20una%20demo%20de%20Otto" target="_blank" rel="noopener" class="btn lleno brilla">Pedí una demo</a>
+<a href="#que-resuelve" class="btn linea">Ver cómo funciona</a>
 </div>
 </div>
-<div style="position: relative; margin-top: 56px; padding-right: 9%">
+<div class="sube" style="--d:.2s; position: relative; margin-top: 56px; padding-right: 9%">
 <img src="img/gerencia.webp" width="1800" height="1125" alt="Tablero de gerencia de Otto: ventas del mes, plata disponible y ventas por canal" style="display: block; width: 100%; height: auto; border-radius: 14px 14px 0 0; box-shadow: 0 -4px 60px rgba(60,0,4,.42)">
-<div style="position: absolute; right: 0; bottom: -40px; width: 23%"><div style="box-sizing: border-box; padding: 8px; background: #111113; border-radius: 34px; box-shadow: 0 22px 44px rgba(20,0,2,.34); "><img src="img/celular-entrega.webp" width="640" height="1385" alt="Un pedido despachado, visto en el celular" style="display: block; width: 100%; height: auto; border-radius: 27px"></div></div>
+<div class="sube" style="--d:.42s; position: absolute; right: 0; bottom: -40px; width: 23%"><div style="box-sizing: border-box; padding: 8px; background: #111113; border-radius: 34px; box-shadow: 0 22px 44px rgba(20,0,2,.34); "><img src="img/celular-entrega.webp" width="640" height="1385" alt="Un pedido despachado, visto en el celular" style="display: block; width: 100%; height: auto; border-radius: 27px"></div></div>
 </div>
 </div>
 </div>
@@ -114,8 +184,8 @@ a:hover{opacity:.85}
 <div style="max-width: 1140px; margin: 0 auto; padding: 88px 24px">
 <h2 style="margin: 0; font-family: Manrope, Arial, sans-serif; font-weight: 800; font-size: 42px; line-height: 1.1; text-wrap: balance">Una venta, de punta a punta</h2>
 <p style="margin: 12px 0 34px; max-width: 40em">Lo que carga el vendedor le sirve al depósito, y lo que cobra administración se ve en gerencia.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 4px; font-family: Manrope, Arial, sans-serif; font-weight: 800; font-size: 19px; color: #FFFFFF">
-<div style="padding: 28px 18px; background: #E51D25">Prospecto</div><div style="padding: 28px 18px; background: #C8141B">Cliente</div><div style="padding: 28px 18px; background: #96121A">Presupuesto</div><div style="padding: 28px 18px; background: #5A1218">Entrega</div><div style="padding: 28px 18px; background: #2A1517">Cobro</div><div style="padding: 28px 18px; background: #1C1C1F">Tablero</div>
+<div class="pasos mira" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 4px; font-family: Manrope, Arial, sans-serif; font-weight: 800; font-size: 19px; color: #FFFFFF">
+<div style="--i:0; padding: 28px 18px; background: #E51D25">Prospecto</div><div style="--i:1; padding: 28px 18px; background: #C8141B">Cliente</div><div style="--i:2; padding: 28px 18px; background: #96121A">Presupuesto</div><div style="--i:3; padding: 28px 18px; background: #5A1218">Entrega</div><div style="--i:4; padding: 28px 18px; background: #2A1517">Cobro</div><div style="--i:5; padding: 28px 18px; background: #1C1C1F">Tablero</div>
 </div>
 </div>
 </div>
@@ -127,7 +197,7 @@ a:hover{opacity:.85}
 <p style="margin: 16px 0 0">El vendedor arranca el día sabiendo a quién llamar. El depósito marca lo que sale y hace firmar el remito. Gerencia mira los números sin pedir un informe.</p>
 <p style="margin: 14px 0 0">Todo desde el celular, con la misma cuenta.</p>
 </div>
-<div style="flex: 1.3 1 400px; min-width: 0; display: flex; justify-content: center; gap: 24px; margin-bottom: -90px">
+<div class="celus mira" style="flex: 1.3 1 400px; min-width: 0; display: flex; justify-content: center; gap: 24px; margin-bottom: -90px">
 <div style="flex: 1 1 0; min-width: 0; max-width: 270px"><div style="box-sizing: border-box; padding: 8px; background: #111113; border-radius: 34px; box-shadow: 0 22px 44px rgba(20,0,2,.34); "><img src="img/celular-inicio.webp" width="640" height="1385" loading="lazy" alt="Inicio en el celular, con lo más urgente del día" style="display: block; width: 100%; height: auto; border-radius: 27px"></div></div>
 <div style="flex: 1 1 0; min-width: 0; max-width: 270px; margin-top: 54px"><div style="box-sizing: border-box; padding: 8px; background: #111113; border-radius: 34px; box-shadow: 0 22px 44px rgba(20,0,2,.34); "><img src="img/celular-gerencia.webp" width="640" height="1385" loading="lazy" alt="Tablero de gerencia en el celular" style="display: block; width: 100%; height: auto; border-radius: 27px"></div></div>
 </div>
@@ -137,8 +207,8 @@ a:hover{opacity:.85}
 <div id="modulos" style="max-width: 1140px; margin: 0 auto; padding: 88px 24px">
 <h2 style="margin: 0; font-family: Manrope, Arial, sans-serif; font-weight: 800; font-size: 42px; line-height: 1.1; text-wrap: balance">Todo lo que incluye</h2>
 <p style="margin: 12px 0 36px; max-width: 40em">¿Mostrador, vendedores en la calle o tienda online? Usás lo que te sirve y elegís qué ve cada persona.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 36px 28px">
-<div style="border-top: 3px solid #E51D25; padding-top: 16px"><h3 style="margin: 0 0 10px; font-family: Manrope, Arial, sans-serif; font-weight: 800; font-size: 21px">Vender</h3><div style="padding: 4px 0">Clientes</div><div style="padding: 4px 0">Prospección</div><div style="padding: 4px 0">Presupuestos</div><div style="padding: 4px 0">Ventas y comisiones</div><div style="padding: 4px 0">Mostrador</div></div><div style="border-top: 3px solid #E51D25; padding-top: 16px"><h3 style="margin: 0 0 10px; font-family: Manrope, Arial, sans-serif; font-weight: 800; font-size: 21px">Depósito</h3><div style="padding: 4px 0">Entregas</div><div style="padding: 4px 0">Etiquetas</div><div style="padding: 4px 0">Stock por depósito</div><div style="padding: 4px 0">Control de ingreso</div></div><div style="border-top: 3px solid #E51D25; padding-top: 16px"><h3 style="margin: 0 0 10px; font-family: Manrope, Arial, sans-serif; font-weight: 800; font-size: 21px">Administración</h3><div style="padding: 4px 0">Cobros y cajas</div><div style="padding: 4px 0">Compras</div><div style="padding: 4px 0">Pagos y gastos</div><div style="padding: 4px 0">Facturación</div><div style="padding: 4px 0">Editor de PDF</div></div><div style="border-top: 3px solid #E51D25; padding-top: 16px"><h3 style="margin: 0 0 10px; font-family: Manrope, Arial, sans-serif; font-weight: 800; font-size: 21px">Canales</h3><div style="padding: 4px 0">Mercado Libre</div><div style="padding: 4px 0">Shopify</div><div style="padding: 4px 0">Productos y precios</div><div style="padding: 4px 0">Oportunidades</div></div><div style="border-top: 3px solid #E51D25; padding-top: 16px"><h3 style="margin: 0 0 10px; font-family: Manrope, Arial, sans-serif; font-weight: 800; font-size: 21px">Equipo</h3><div style="padding: 4px 0">Tareas</div><div style="padding: 4px 0">Permisos por persona</div><div style="padding: 4px 0">Personas</div><div style="padding: 4px 0">Academia de ventas</div></div>
+<div class="mods mira" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 36px 28px">
+<div class="mod" style="--i:0"><h3 style="margin: 0 0 10px; font-family: Manrope, Arial, sans-serif; font-weight: 800; font-size: 21px">Vender</h3><div style="padding: 4px 0">Clientes</div><div style="padding: 4px 0">Prospección</div><div style="padding: 4px 0">Presupuestos</div><div style="padding: 4px 0">Ventas y comisiones</div><div style="padding: 4px 0">Mostrador</div></div><div class="mod" style="--i:1"><h3 style="margin: 0 0 10px; font-family: Manrope, Arial, sans-serif; font-weight: 800; font-size: 21px">Depósito</h3><div style="padding: 4px 0">Entregas</div><div style="padding: 4px 0">Etiquetas</div><div style="padding: 4px 0">Stock por depósito</div><div style="padding: 4px 0">Control de ingreso</div></div><div class="mod" style="--i:2"><h3 style="margin: 0 0 10px; font-family: Manrope, Arial, sans-serif; font-weight: 800; font-size: 21px">Administración</h3><div style="padding: 4px 0">Cobros y cajas</div><div style="padding: 4px 0">Compras</div><div style="padding: 4px 0">Pagos y gastos</div><div style="padding: 4px 0">Facturación</div><div style="padding: 4px 0">Editor de PDF</div></div><div class="mod" style="--i:3"><h3 style="margin: 0 0 10px; font-family: Manrope, Arial, sans-serif; font-weight: 800; font-size: 21px">Canales</h3><div style="padding: 4px 0">Mercado Libre</div><div style="padding: 4px 0">Shopify</div><div style="padding: 4px 0">Productos y precios</div><div style="padding: 4px 0">Oportunidades</div></div><div class="mod" style="--i:4"><h3 style="margin: 0 0 10px; font-family: Manrope, Arial, sans-serif; font-weight: 800; font-size: 21px">Equipo</h3><div style="padding: 4px 0">Tareas</div><div style="padding: 4px 0">Permisos por persona</div><div style="padding: 4px 0">Personas</div><div style="padding: 4px 0">Academia de ventas</div></div>
 </div>
 </div>
 
@@ -154,13 +224,13 @@ a:hover{opacity:.85}
 </div>
 </div>
 
-<div id="demo" style="background: linear-gradient(200deg, #B51219 0%, #E51D25 55%, #D3161E 100%); color: #FFFFFF">
+<div id="demo" class="mira" style="background: linear-gradient(200deg, #B51219 0%, #E51D25 55%, #D3161E 100%); color: #FFFFFF">
 <div style="max-width: 1140px; margin: 0 auto; padding: 84px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px">
 <div style="flex: 1 1 440px; min-width: 0">
 <h2 style="margin: 0; font-family: Manrope, Arial, sans-serif; font-weight: 800; font-size: 42px; line-height: 1.1; text-wrap: balance">Mostranos cómo trabajás hoy</h2>
 <p style="margin: 14px 0 0; max-width: 34em">En la demo vemos tu recorrido, qué módulos te sirven y cuánto saldría para tu equipo.</p>
 </div>
-<a href="https://wa.me/541125644928?text=Hola%2C%20quiero%20ver%20una%20demo%20de%20Otto" target="_blank" rel="noopener" style="display: inline-block; padding: 17px 30px; border-radius: 10px; background: #FFFFFF; color: #B51219; font-weight: 700; font-size: 18px; text-decoration: none">Escribir por WhatsApp</a>
+<a href="https://wa.me/541125644928?text=Hola%2C%20quiero%20ver%20una%20demo%20de%20Otto" target="_blank" rel="noopener" class="btn lleno grande">Escribir por WhatsApp</a>
 </div>
 </div>
 
@@ -186,6 +256,28 @@ a:hover{opacity:.85}
       document.getElementById('p' + j).hidden = i !== j;
     });
     if (focus) tabs[i].focus();
+  }
+  var h = document.documentElement, logo = document.querySelector('.logo'), simb = logo.querySelector('.simb');
+  // bienvenida: cualquier gesto la saltea
+  function saltar() { if (h.classList.contains('intro')) { h.classList.add('quieto'); h.classList.remove('intro'); simb.removeAttribute('mask'); } }
+  if (scrollY > 20) saltar();
+  ['wheel', 'touchmove', 'pointerdown', 'keydown'].forEach(function (e) { addEventListener(e, saltar, { passive: true }); });
+  setTimeout(function () { h.classList.remove('intro'); h.classList.add('quieto'); simb.removeAttribute('mask'); }, 3700);
+  // el infinito se vuelve a dibujar al pasar por el logo
+  var girando = false;
+  function redibujar() {
+    var p = logo.querySelector('.trazo');
+    if (girando || !p.animate || !h.classList.contains('quieto') || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    girando = true; simb.setAttribute('mask', 'url(#mt)');
+    p.animate([{ strokeDashoffset: 100 }, { strokeDashoffset: 0 }], { duration: 900, easing: 'cubic-bezier(.6,0,.25,1)' }).onfinish = function () { simb.removeAttribute('mask'); girando = false; };
+  }
+  logo.addEventListener('pointerenter', redibujar);
+  // lo que se arma al bajar
+  if (h.classList.contains('espera')) {
+    var ojo = new IntersectionObserver(function (l) {
+      l.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('ver'); ojo.unobserve(x.target); } });
+    }, { threshold: .25 });
+    document.querySelectorAll('.mira').forEach(function (x) { ojo.observe(x); });
   }
   tabs.forEach(function (t, i) {
     t.addEventListener('click', function () { show(i); });
